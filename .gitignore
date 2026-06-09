@@ -1,0 +1,33 @@
+## Ignorar dados sensíveis
+**/appsettings.Development.json
+**/appsettings.Production.json
+
+## .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.vscode/
+*.swp
+
+## Build
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/S
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+
+## NuGet
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+
+## OS
+.DS_Store
+Thumbs.db
