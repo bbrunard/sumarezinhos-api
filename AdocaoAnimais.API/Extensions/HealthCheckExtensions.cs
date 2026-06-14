@@ -1,12 +1,4 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
-using Microsoft.AspNetCore.Http;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 
 namespace AdocaoAnimais.API.Extensions;
@@ -18,9 +10,10 @@ public static class HealthCheckExtensions
         IConfiguration configuration)
     {
         services.AddHealthChecks()
-            .AddMySql(
-                connectionString: configuration.GetConnectionString("DefaultConnection")!,
-                name: "mysql",
+            .AddNpgSql(
+                connectionString: configuration
+                    .GetConnectionString("DefaultConnection")!,
+                name: "postgresql",
                 failureStatus: HealthStatus.Unhealthy);
         return services;
     }
